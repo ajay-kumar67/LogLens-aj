@@ -3,7 +3,7 @@
 # Usage: bench/run_app.sh <heap e.g. 256m> <part-concurrency> <logfile> [extra spring args...]
 set -euo pipefail
 HEAP=${1:-256m}; CONC=${2:-3}; LOG=${3:-bench/.work/app.log}; shift 3 || true
-SRC_JAR=${JAR:-loglens-backend/build/libs/loglens-backend-1.0.0-SNAPSHOT.jar}
+SRC_JAR=${JAR:-loglens-backend/target/loglens-backend-1.0.0-SNAPSHOT.jar}
 # Run from a private copy: rebuilding the jar under a running JVM makes lazy class
 # loading fail (ClassNotFoundException) and stops the Kafka listener containers.
 JAR=bench/.work/run-$$.jar

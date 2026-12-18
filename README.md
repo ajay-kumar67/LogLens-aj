@@ -120,14 +120,38 @@ docker-compose.yml   local stack: Postgres+pgvector, Kafka, MinIO
 # 1. Infrastructure (Postgres+pgvector, Kafka, MinIO)
 docker compose up -d
 
-# 2. Backend (Java 17+)
-cd loglens-backend && ./gradlew bootRun
+# 2. Backend (Java 17)
+./mvnw.cmd -pl loglens-backend spring-boot:run
 
 # 3. AI orchestrator (Python 3.11+)
 cd rag-orchestrator && pip install -r requirements.txt && uvicorn app.main:app --port 8000
 
 # 4. Frontend
 cd loglens-frontend && npm install && npm run dev
+```
+
+### Maven build and tests
+
+From the repository root:
+
+```powershell
+.\mvnw.cmd clean compile
+.\mvnw.cmd clean test
+.\mvnw.cmd clean install
+```
+
+The default test phase runs unit tests and excludes the Docker-backed `integration`
+JUnit tag. Run the Testcontainers integration test explicitly with Docker Desktop:
+
+```powershell
+.\mvnw.cmd -pl loglens-backend -Pintegration -Dtest=ExactlyOnceIT test
+```
+
+Build and start the executable Spring Boot JAR directly:
+
+```powershell
+.\mvnw.cmd -pl loglens-backend -am package
+java -jar .\loglens-backend\target\loglens-backend-1.0.0-SNAPSHOT.jar
 ```
 
 Set `GROQ_API_KEYS` and `GEMINI_API_KEYS` (comma-separated for the multi-key rate-limit

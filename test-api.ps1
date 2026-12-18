@@ -14,7 +14,7 @@ Write-Host "Checking if API is running..." -ForegroundColor Yellow
 try {
     $healthCheck = Invoke-WebRequest -Uri "$BaseUrl/api/v1/auth/register" -Method POST -ErrorAction SilentlyContinue
 } catch {
-    Write-Host "❌ API is not running! Please start it with: .\gradlew :loglens-api:bootRun" -ForegroundColor Red
+    Write-Host "❌ API is not running! Please start it with: .\mvnw.cmd -pl loglens-backend spring-boot:run" -ForegroundColor Red
     exit 1
 }
 

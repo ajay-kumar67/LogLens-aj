@@ -1,9 +1,10 @@
 # Build stage
-FROM gradle:8.5-jdk17 AS build
+FROM maven:3.9.16-eclipse-temurin-17 AS build
 WORKDIR /app
-COPY . .
-RUN chmod +x ./gradlew
-RUN ./gradlew :loglens-backend:build -x test
+COPY pom.xml ./pom.xml
+COPY loglens-backend/pom.xml ./loglens-backend/pom.xml
+COPY loglens-backend/src ./loglens-backend/src
+RUN mvn -B -pl loglens-backend -am package
 
 # Runtime stage
 FROM eclipse-temurin:17-jdk-alpine
@@ -11,7 +12,7 @@ WORKDIR /app
 
 RUN addgroup -S spring && adduser -S spring -G spring
 USER spring:spring
-COPY --from=build /app/loglens-backend/build/libs/loglens-backend-1.0.0-SNAPSHOT.jar app.jar
+COPY --from=build /app/loglens-backend/target/loglens-backend-1.0.0-SNAPSHOT.jar app.jar
 EXPOSE 8080
 # JVM optimizations for Render.com free tier (512MB RAM limit)
 # Aggressive memory reduction settings:

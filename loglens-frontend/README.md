@@ -45,8 +45,8 @@ serves any slice of the file with an HTTP Range read, for the preview.
 ```bash
 npm run demo:generate        # 1 GB log, byte-identical every run (sha256 in .data/meta.json)
 npm run demo:extract         # events, failure templates, minute stats, line→byte index
-(cd .. && ./gradlew :loglens-backend:printTestClasspath && \
-  java -Xmx12g -cp "$(cat loglens-backend/build/test-classpath.txt)" com.loglens.ingest.WindowEvalCli \
+(cd .. && ./mvnw -pl loglens-backend dependency:build-classpath -Dmdep.includeScope=test -Dmdep.outputFile=target/test-classpath.txt && \
+  java -Xmx12g -cp "$(cat loglens-backend/target/test-classpath.txt)" com.loglens.ingest.WindowEvalCli \
   loglens-frontend/scripts/demo/.data/deeploglens-1gb.log loglens-frontend/scripts/demo/.data/windows.json 60 5000 robust)
 npm run demo:build           # incidents + src/demo/fixture.json + api/_lib/log-index.json
 GROQ_API_KEYS=... npm run demo:explain                       # LLM writes the incident explanations

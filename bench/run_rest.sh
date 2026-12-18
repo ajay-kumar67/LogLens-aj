@@ -19,8 +19,8 @@ fi
 if [ ! -f $R/robustness_after.json ]; then
   stop_app
   touch bench/.work/jar-stamp
-  ${GW:-./gradlew} :loglens-backend:bootJar -x test -q
-  [ loglens-backend/build/libs/loglens-backend-1.0.0-SNAPSHOT.jar -nt bench/.work/jar-stamp ] \
+  ./mvnw -q -pl loglens-backend -am package
+  [ loglens-backend/target/loglens-backend-1.0.0-SNAPSHOT.jar -nt bench/.work/jar-stamp ] \
     && log "jar rebuilt" || { log "jar build FAILED"; exit 1; }
   ROBUST_OUT=$R/robustness_after.json $PY bench/robustness.py
   log "robustness after done"

@@ -15,7 +15,7 @@ Small, readable harness. Every run writes `results.json` + a dated `REPORT.md`
 docker compose up -d                                   # Postgres+pgvector, Kafka, MinIO
 bench/fetch_model.sh                                   # local bge-small ONNX embedder (no key)
 pip install onnxruntime tokenizers numpy "psycopg[binary]" pgvector requests
-./gradlew :loglens-backend:printTestClasspath          # eval CLI classpath
+./mvnw -pl loglens-backend dependency:build-classpath -Dmdep.includeScope=test -Dmdep.outputFile=target/test-classpath.txt
 python evals/generate_corpus.py --name eval_mediumnoise --hours 6 --rate 2 --seed 7 --noise medium
 python evals/prepare_loghub.py
 python evals/build_golden_qa.py                        # -> datasets/golden_qa.json (checked in)
